@@ -28,7 +28,49 @@ To formulate a C program to convert a decimal number into its binary equivalent 
 ### Step 8: 
    Stop
 # Program:
+#include <stdio.h>
+
+int main() {
+    int n, original, binary[32], i = 0;
+
+    printf("Enter a decimal number: ");
+    scanf("%d", &n);
+
+    original = n;
+
+    // Handle 0 directly
+    if (n == 0) {
+        printf("Binary equivalent of 0: 0\n");
+        return 0;
+    }
+
+    // Handle negative numbers by working with the magnitude
+    if (n < 0) {
+        n = -n;
+    }
+
+    // Divide by 2 repeatedly and store remainders
+    while (n > 0) {
+        binary[i] = n % 2;
+        n = n / 2;
+        i++;
+    }
+
+    // Print the remainders in reverse order
+    printf("Binary equivalent of %d: ", original);
+    if (original < 0) {
+        printf("-");
+    }
+    for (int j = i - 1; j >= 0; j--) {
+        printf("%d", binary[j]);
+    }
+    printf("\n");
+
+    return 0;
+}
 # Output:
+Enter a decimal number: 13
+Binary equivalent of 13: 1101
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -67,7 +109,65 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 9: 
   Stop
 # Program:
+#include <stdio.h>
+
+int main() {
+    int rows, cols;
+    int matrix[20][20];
+    int found = 0;
+
+    printf("Enter the number of rows and columns: ");
+    scanf("%d %d", &rows, &cols);
+
+    printf("Enter the elements of the matrix:\n");
+    for (int i = 0; i < rows; i++) {
+        for (int j = 0; j < cols; j++) {
+            scanf("%d", &matrix[i][j]);
+        }
+    }
+
+    // Check each row for a saddle point
+    for (int i = 0; i < rows; i++) {
+        // Find the minimum element in the current row
+        int min_val = matrix[i][0];
+        int col_index = 0;
+
+        for (int j = 1; j < cols; j++) {
+            if (matrix[i][j] < min_val) {
+                min_val = matrix[i][j];
+                col_index = j;
+            }
+        }
+
+        // Check if min_val is the maximum in its column
+        int is_max = 1;
+        for (int k = 0; k < rows; k++) {
+            if (matrix[k][col_index] > min_val) {
+                is_max = 0;
+                break;
+            }
+        }
+
+        if (is_max) {
+            printf("Saddle point found: %d at position (row %d, column %d)\n",
+                   min_val, i + 1, col_index + 1);
+            found = 1;
+        }
+    }
+
+    if (!found) {
+        printf("No saddle point exists in the matrix.\n");
+    }
+
+    return 0;
+}
 # Output:
+Enter the number of rows and columns: 3 3
+Enter the elements of the matrix:
+1 2 3
+4 5 6
+7 8 9
+Saddle point found: 7 at position (row 3, column 1)
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -101,7 +201,37 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 10: 
   Stop
 # Program:
+#include <stdio.h>
+#include <string.h>
+
+int main() {
+    char str[100], temp;
+    int length, i, j;
+
+    printf("Enter a string: ");
+    fgets(str, sizeof(str), stdin);
+
+    // Remove the trailing newline character added by fgets, if present
+    length = strlen(str);
+    if (length > 0 && str[length - 1] == '\n') {
+        str[length - 1] = '\0';
+        length--;
+    }
+
+    // Reverse the string in place by swapping characters from both ends
+    for (i = 0, j = length - 1; i < j; i++, j--) {
+        temp = str[i];
+        str[i] = str[j];
+        str[j] = temp;
+    }
+
+    printf("Reversed string: %s\n", str);
+
+    return 0;
+}
 # Output:
+Enter a string: Hello World
+Reversed string: dlroW olleH
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -135,7 +265,55 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 8:
   Stop
 # Program:
+#include <stdio.h>
+#include <string.h>
+
+int main() {
+    char str[200];
+    int freq[256] = {0}; // Frequency array for all ASCII characters
+    int length;
+
+    printf("Enter a string: ");
+    fgets(str, sizeof(str), stdin);
+
+    // Remove the trailing newline character added by fgets, if present
+    length = strlen(str);
+    if (length > 0 && str[length - 1] == '\n') {
+        str[length - 1] = '\0';
+        length--;
+    }
+
+    // Count the frequency of each character
+    for (int i = 0; i < length; i++) {
+        freq[(unsigned char)str[i]]++;
+    }
+
+    // Display the frequency of each character
+    printf("\nCharacter frequencies:\n");
+    for (int i = 0; i < 256; i++) {
+        if (freq[i] > 0) {
+            if (i == ' ') {
+                printf("' ' (space): %d\n", freq[i]);
+            } else {
+                printf("'%c': %d\n", i, freq[i]);
+            }
+        }
+    }
+
+    return 0;
+}
 # Output:
+Enter a string: hello world
+
+Character frequencies:
+' ' (space): 1
+'d': 1
+'e': 1
+'h': 1
+'l': 3
+'o': 2
+'r': 1
+'w': 1
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -169,7 +347,61 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 8: 
   Stop
 # Program:
+#include <stdio.h>
+#include <string.h>
+
+int main() {
+    char str[500];
+    char words[100][50];
+    int wordCount = 0;
+    int length;
+
+    printf("Enter a string: ");
+    fgets(str, sizeof(str), stdin);
+
+    // Remove the trailing newline character added by fgets, if present
+    length = strlen(str);
+    if (length > 0 && str[length - 1] == '\n') {
+        str[length - 1] = '\0';
+    }
+
+    // Split the string into words using space and tab as delimiters
+    char *token = strtok(str, " \t");
+    while (token != NULL) {
+        int isDuplicate = 0;
+
+        // Check if the current word has already been stored
+        for (int i = 0; i < wordCount; i++) {
+            if (strcmp(words[i], token) == 0) {
+                isDuplicate = 1;
+                break;
+            }
+        }
+
+        // Store the word if it is unique
+        if (!isDuplicate) {
+            strcpy(words[wordCount], token);
+            wordCount++;
+        }
+
+        token = strtok(NULL, " \t");
+    }
+
+    // Display the resulting string with unique words
+    printf("String after removing duplicate words: ");
+    for (int i = 0; i < wordCount; i++) {
+        printf("%s", words[i]);
+        if (i < wordCount - 1) {
+            printf(" ");
+        }
+    }
+    printf("\n");
+
+    return 0;
+}
 # Output:
+Enter a string: C is fun and C is easy to learn
+String after removing duplicate words: C is fun and easy to learn
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
